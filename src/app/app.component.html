@@ -1,0 +1,24 @@
+<app-header />
+
+<main>
+  <ul id="users">
+    @for(user of users; track user.id){
+    <li>
+      <app-user [user]="user" [selected]="user.id === selectedUserId" (select)="onSelectUser($event)" />
+    </li>
+    }
+  </ul>
+  <!--new version-->
+  @if(selectedUser){
+  <app-tasks [userId]="selectedUser.id" [name]="selectedUser.name" />
+  }@else {
+  <p id="fallback">Select a User to see there task(s)</p>
+  }
+
+  <!-- using older method -->
+  <!-- <app-tasks *ngIf="selectedUser; else fallback" [name]="selectedUser!.name"></app-tasks>
+   <ng-template #fallback>
+      <p id="fallback">Select a user to see there task(s)!</p>
+    </ng-template> -->
+  <!--for this to work we have to import th decorators-->
+</main>
